@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const FEATURED = {
   tag:     "Export",
@@ -6,7 +7,7 @@ const FEATURED = {
   excerpt:
     "TriStar Group has secured new long-term supply agreements with major importers in South Korea and Vietnam, expanding its export footprint significantly across Southeast and East Asia.",
   date:    "April 2026",
-  emoji:   "🌍",
+ 
 };
 
 const NEWS_ITEMS = [
@@ -76,10 +77,18 @@ export default function News() {
 
           {/* Featured */}
           <article className="bg-white rounded-2xl overflow-hidden border border-green-100 hover:shadow-[0_12px_40px_rgba(22,163,74,0.10)] transition-shadow">
-            <div className="h-52 bg-gradient-to-br from-green-700 to-green-500 flex items-center justify-center text-[80px]"
-                 aria-hidden="true">
-              {FEATURED.emoji}
-            </div>
+            <div className="relative h-52 overflow-hidden" aria-hidden="true">
+  <Image
+    src="/banana_industry.jpg" // 👉 put your image in /public/images/
+    alt="TriStar export operations"
+    fill
+    className="object-cover"
+    priority
+  />
+
+  {/* Optional overlay (keeps your green brand feel) */}
+  <div className="absolute inset-0 bg-gradient-to-br from-green-900/60 to-green-600/40" />
+</div>
             <div className="p-7">
               <span
                 className={`inline-block text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-lg mb-4 ${TAG_COLORS[FEATURED.tag] ?? "bg-green-100 text-green-700"}`}

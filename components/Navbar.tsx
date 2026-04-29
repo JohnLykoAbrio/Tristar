@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { label: "About Us",      href: "#about"    },
   { label: "Services",      href: "#services" },
   { label: "Products",      href: "#products" },
-  { label: "Plantations",   href: "#footer"   },
+  { label: "Plantations",   href: "#plantations"   },
   { label: "News",          href: "#news"     },
   { label: "Careers",       href: "#footer"   },
 ];

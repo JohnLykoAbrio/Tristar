@@ -1,26 +1,30 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const PRODUCTS = [
   {
-    emoji: "🍌",
-    name:    "Cavendish Gold",
-    detail:  "Premium export-grade, uniform sizing & optimal Brix levels",
-    tag:     "Export Ready",
-    bg:      "from-green-950 to-green-800",
+    name: "Upland Eco Banana",
+    detail:
+      "Grown at elevations above 500m using eco-friendly practices like IPM and organic fertilizers. No post-harvest chemical treatment.",
+    tag: "Eco Premium",
+    bg: "from-green-950 to-green-800",
+    image: "/bananana.jpg",
   },
   {
-    emoji: "🌱",
-    name:    "Organic Select",
-    detail:  "Certified organic, chemical-free cultivation for premium markets",
-    tag:     "Organic",
-    bg:      "from-green-800 to-green-700",
+    name: "Food Safety Assured",
+    detail:
+      "Developed by Highland Banana Corporation to meet strict food safety standards and consumer demand for clean, sweet bananas.",
+    tag: "Safe & Clean",
+    bg: "from-green-800 to-green-700",
+    image: "/premia.jpg",
   },
   {
-    emoji: "📦",
-    name:    "Packaged Bundles",
-    detail:  "Retail-ready carton packing with custom branding options",
-    tag:     "Retail",
-    bg:      "from-amber-900 to-amber-700",
+    name: "Premium Quality Bananas",
+    detail:
+      "Backed by 10+ years of research, offering superior taste and guaranteed chemical-free handling from growth to shipment.",
+    tag: "Top Quality",
+    bg: "from-amber-900 to-amber-700",
+    image: "/quality.jpeg",
   },
 ];
 
@@ -49,12 +53,7 @@ export default function Products() {
               Varieties
             </h2>
           </div>
-          <Link
-            href="#"
-            className="text-yellow-400 hover:text-yellow-300 text-[14px] font-semibold transition-colors self-start sm:self-auto"
-          >
-            View All Products →
-          </Link>
+          
         </div>
 
         {/* Product cards */}
@@ -68,13 +67,14 @@ export default function Products() {
               <div
                 className={`relative w-full aspect-[4/3] bg-gradient-to-br ${p.bg} flex items-center justify-center text-[80px]`}
               >
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-500 group-hover:scale-110"
-                  style={{ filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.5))" }}
-                >
-                  {p.emoji}
-                </span>
+              <div className="absolute inset-0">
+  <Image
+    src={p.image}
+    alt={p.name}
+    fill
+    className="object-cover transition-transform duration-500 group-hover:scale-110"
+  />
+</div>
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>

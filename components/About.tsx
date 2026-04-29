@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const PILLARS = [
   { icon: "🚢", label: "Export & Shipping"      },
@@ -30,13 +31,18 @@ export default function About() {
                 backgroundSize: "24px 24px",
               }}
             />
-            <span
-              aria-hidden="true"
-              className="text-[120px] relative z-10"
-              style={{ filter: "drop-shadow(0 10px 30px rgba(0,0,0,0.5))" }}
-            >
-              🍌
-            </span>
+            <div className="absolute inset-0">
+  <Image
+    src="/banana.png" // 👈 your image here
+    alt="TriStar Banana Plantation"
+    fill
+    className="object-cover"
+    priority
+  />
+
+  {/* Optional overlay for readability + style */}
+  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+</div>
           </div>
 
           {/* Floating badge */}
@@ -72,9 +78,8 @@ export default function About() {
             className="font-display font-black leading-[1.1] tracking-tight text-slate-900 mb-5"
             style={{ fontSize: "clamp(2rem, 3.5vw, 2.8rem)" }}
           >
-            Growing <span className="text-green-600">Bananas,</span>
+            OUR <span className="text-green-600">COMPANY</span>
             <br />
-            Sustaining Futures
           </h2>
 
           <p className="text-[1.05rem] text-slate-600 leading-[1.8] mb-4">
@@ -87,10 +92,22 @@ export default function About() {
           </p>
 
           <p className="text-[1.05rem] text-slate-600 leading-[1.8] mb-8">
-            We operate with a commitment to quality, sustainability, and the welfare of
-            our farming communities — delivering world-class Philippine bananas to global
-            markets.
+            The TriStar Group is proud to be a wholly-owned Filipino enterprise which pioneered in
+          the production and exportation of environment-friendly bananas to the export markets.
+          Among its special product lines are less-chemical (safe and upland (sweet-tasting)
+          bananas. These special product lines have been enjoying wide acceptance in the markets,
+          particularly Japan, for more than a decade now. And through these special product lines,
+          the TriStar Group actualizes its company's mission of being responsible producers of
+          premium quality, differentiated and high-value bananas - responsible to its people, to the
+          community and to the environment where it operates.
+
           </p>
+
+           <p className="text-[1.05rem] text-slate-600 leading-[1.8] mb-8"> 
+          The TriStar's plantations are located in the different parts of the Davao Region such as:
+          Calinan, Toril, Tagum and Compostela Valley. The TriSTar Group is also a member of the
+          Pilipino Banana Growers and Exporters Association (PBGEA).
+           </p>
 
           {/* Pillars grid */}
           <div className="grid grid-cols-2 gap-3 mb-8">
@@ -106,7 +123,7 @@ export default function About() {
           </div>
 
           <Link
-            href="#"
+            href="/full-story"
             className="inline-flex items-center gap-1.5 text-green-600 hover:text-green-700 font-semibold text-[14px] border-b-[1.5px] border-green-200 hover:border-green-500 pb-0.5 transition-colors"
           >
             Read Our Full Story

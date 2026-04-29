@@ -1,21 +1,27 @@
-import Navbar   from "@/components/Navbar";
-import Hero     from "@/components/Hero";
-import Ticker   from "@/components/Ticker";
-import About    from "@/components/About";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
 import Services from "@/components/Services";
 import Products from "@/components/Products";
-import News     from "@/components/News";
-import Footer   from "@/components/Footer";
+import Plantations from "@/components/Plantations";
+import News from "@/components/News";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import Ticker from "@/components/Ticker";
 
-export default function Home() {
+export default function Page() {
   return (
-    <main>
+    <main className="overflow-x-hidden">
       <Navbar />
       <Hero />
       <Ticker />
+
       <About />
       <Services />
       <Products />
+
+      {/* ✅ ADD THIS */}
+      <Plantations />
+
       <News />
       <Footer />
     </main>

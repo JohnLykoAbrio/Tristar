@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+
 
 const STATS = [
   { value: "30+",   label: "Years of Excellence" },
@@ -42,11 +44,18 @@ export default function Hero() {
           </div>
 
           {/* Title */}
-          <h1 className="font-display font-black leading-[1.05] tracking-tight text-white mb-5"
-              style={{ fontSize: "clamp(2.8rem, 6.5vw, 5rem)" }}>
-            TriStar Group
-            <span className="block text-yellow-400">of Banana Companies</span>
-          </h1>
+          <h1
+  className="font-display font-black leading-[1.05] tracking-tight text-white mb-5"
+  style={{ fontSize: "clamp(2.8rem, 6.5vw, 5rem)" }}
+>
+  TriStar
+  <span
+  className="block text-yellow-400"
+  style={{ fontSize: "clamp(1.2rem, 2.5vw, 2rem)" }}
+>
+  Group of Banana Companies
+</span>
+</h1>
 
           {/* Tagline */}
           <p className="text-white/70 font-light leading-relaxed mb-8 max-w-lg"
@@ -103,11 +112,16 @@ export default function Hero() {
             <div className="absolute inset-0 rounded-full border border-white/[0.06] bg-white/[0.03]" />
             {/* Inner ring */}
             <div className="absolute inset-8 rounded-full border border-white/[0.05]" />
-            {/* Banana */}
-            <div className="absolute inset-0 flex items-center justify-center text-[160px] xl:text-[180px] leading-none animate-float"
-                 style={{ filter: "drop-shadow(0 20px 60px rgba(0,0,0,0.45))" }}>
-              🍌
-            </div>
+            <div className="absolute inset-0 flex items-center justify-center">
+  <Image
+    src="/bananalogo.jpg" // put your image in /public folder
+    alt="Banana Product"
+    width={1000}
+    height={1000}
+    className="object-contain drop-shadow-[0_20px_60px_rgba(0,0,0,0.45)]"
+    priority
+  />
+</div>
           </div>
         </div>
       </div>
